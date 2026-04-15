@@ -3,6 +3,11 @@
 }
 
 <div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+    <h1 class="display-4">Grupo crack</h1>
+    <img src="logoGrupo.webp" alt="logo :C">
+    @foreach(Integrante inte in ViewBag.grupo.devolverIntegrantes().Values){
+        <p>@inte.getNombre()</p>
+        <img src="@inte.getDirFoto()">
+        <a href='@Url.Action("selectIntegrante", "HomeController", new {inte.getDNI()})'>Mas informacion</a>
+    }
 </div>

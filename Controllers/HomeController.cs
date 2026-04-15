@@ -15,7 +15,16 @@ public class HomeController : Controller
 
     public IActionResult Index()
     {
+        Grupo grupo = new Grupo();
+        ViewBag.grupo = grupo;
         return View();
+    }
+    public IActionResult selectIntegrante(int dni)
+    {
+        Grupo grupo = new Grupo();
+        ViewBag.integrante = grupo.getIntegrante(dni);
+        ViewBag.dni = dni;
+        return infoIntegrante();
     }
 
     public IActionResult Privacy()
