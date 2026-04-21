@@ -1,3 +1,19 @@
 @{
-    ViewData["Title"] = "Home Page";
+    ViewData["Title"] = "Inte Page";
 }
+
+<div class="text-center">
+    <h2>@ViewBag.integrante.toString()</h2>
+    
+    <img class="hola" src="/@ViewBag.integrante.getDirFoto()">
+
+    <h2>Familiares: </h2>
+    @foreach(string familiar in ViewBag.integrante.getFamiliares()){
+        <h3>@familiar</h3>
+    }
+    <h2>Intereses: </h2>
+    @foreach(string interes in ViewBag.integrante.getIntereses()){
+        <h3>@interes</h3>
+    }
+    <a href='@Url.Action("Index", "Home")'>Volver</a>
+</div>

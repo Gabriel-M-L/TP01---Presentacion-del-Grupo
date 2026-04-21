@@ -24,7 +24,8 @@ public class HomeController : Controller
         Grupo grupo = new Grupo();
         ViewBag.integrante = grupo.getIntegrante(dni);
         ViewBag.dni = dni;
-        return infoIntegrante();
+        ViewBag.grupo = grupo;
+        return View("infoIntegrante");
     }
 
     public IActionResult Privacy()

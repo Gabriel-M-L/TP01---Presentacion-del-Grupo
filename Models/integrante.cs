@@ -26,4 +26,15 @@ public class Integrante
     public int getDNI(){
         return DNI;
     }
+
+    public string toString(){
+        return "Nombre: " + nombre + " DNI: " + DNI + " Fecha de nacimiento: " + fechaNacimiento.ToShortDateString() + " Edad: " + (DateTime.Today.Year - fechaNacimiento.Year);
+    }
+
+    public List<string> getFamiliares(){
+        return familiares;
+    }
+    public List<string> getIntereses(){
+        return intereses;
+    }
 }
